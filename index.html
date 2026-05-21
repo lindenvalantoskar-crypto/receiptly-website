@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receiptly — Scan receipts. Regret wisely.</title>
+  <meta name="description" content="Point your camera at any receipt. Receiptly reads it, rates it, and tells you whether you should feel bad about it. AI-powered receipt tracking for Europeans.">
+  <meta property="og:title" content="Receiptly — Scan receipts. Regret wisely.">
+  <meta property="og:description" content="AI receipt scanner with a Regret Score. Made for Belgian supermarkets, brasseries, and everywhere in between.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0C1812">
+  <style>
+    :root {
+      --bg:           #0C1812;
+      --bg2:          #101F15;
+      --card:         #142018;
+      --card2:        #192A1F;
+      --accent:       #4ADE80;
+      --accent-dim:   rgba(74,222,128,0.12);
+      --accent-mid:   rgba(74,222,128,0.30);
+      --text:         #FDFCF8;
+      --muted:        rgba(253,252,248,0.60);
+      --subtle:       rgba(253,252,248,0.35);
+      --border:       rgba(74,222,128,0.14);
+      --border-soft:  rgba(253,252,248,0.07);
+      --terra:        #C8874B;
+      --amber:        #E8C99A;
+      --error:        #EF4444;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Grain overlay ───────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* ── Layout helpers ──────────────────────────────────────────── */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Nav ─────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12,24,18,0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .wordmark {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.3px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent);
+      color: #0C1812 !important;
+      font-weight: 600;
+      font-size: 13px !important;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* ── Hero ────────────────────────────────────────────────────── */
+    .hero {
+      padding: 100px 24px 80px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 22px;
+      padding: 5px 14px;
+      border: 1px solid var(--accent-mid);
+      border-radius: 20px;
+      background: var(--accent-dim);
+    }
+
+    .hero h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: var(--text);
+      margin-bottom: 22px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 19px);
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .btn-store {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--text);
+      color: #0C1812;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: opacity 0.2s, transform 0.15s;
+      box-shadow: 0 4px 24px rgba(74,222,128,0.20);
+    }
+    .btn-store:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-store svg { flex-shrink: 0; }
+
+    .btn-store-sub {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.2;
+    }
+    .btn-store-sub span:first-child {
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+    .btn-store-sub span:last-child {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 20px;
+    }
+
+    .badge {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge::before {
+      content: '✦';
+      color: var(--accent);
+      font-size: 9px;
+    }
+
+    /* ── Receipt mockup ──────────────────────────────────────────── */
+    .mockup-wrap {
+      position: relative;
+      z-index: 1;
+      padding: 0 24px 80px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .receipt-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 320px;
+      width: 100%;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.45), 0 0 60px rgba(74,222,128,0.06);
+    }
+
+    .receipt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .receipt-merchant {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .receipt-total {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .receipt-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .receipt-items { margin-bottom: 20px; }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 13px;
+    }
+    .item-row:last-child { border-bottom: none; }
+    .item-name { color: var(--muted); }
+    .item-price { color: var(--text); font-weight: 500; }
+
+    .regret-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(239,68,68,0.10);
+      border: 1px solid rgba(239,68,68,0.25);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .regret-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: rgba(253,252,248,0.5);
+    }
+
+    .regret-score {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #EF4444;
+    }
+
+    .regret-den {
+      font-size: 13px;
+      color: rgba(239,68,68,0.7);
+      margin-left: 2px;
+    }
+
+    .regret-comment {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 10px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* ── Section divider ─────────────────────────────────────────── */
+    .section {
+      padding: 80px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-alt { background: var(--bg2); }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 600;
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .section-body {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ── Features ────────────────────────────────────────────────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 48px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      border-color: var(--border);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .feature-title {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .feature-body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── Regret Score highlight ───────────────────────────────────── */
+    .regret-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .regret-section { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    .score-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .score-ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 5px solid #F59E0B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      box-shadow: 0 0 40px rgba(245,158,11,0.20);
+    }
+
+    .score-num {
+      font-family: Georgia, serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: #F59E0B;
+      line-height: 1;
+    }
+
+    .score-denom {
+      font-size: 16px;
+      color: rgba(245,158,11,0.65);
+      font-weight: 600;
+    }
+
+    .score-verdict {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #F59E0B;
+    }
+
+    .score-comment {
+      font-size: 15px;
+      color: var(--muted);
+      font-style: italic;
+      text-align: center;
+      max-width: 260px;
+      line-height: 1.55;
+    }
+
+    .examples {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .example-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .pill-merchant { font-size: 14px; color: var(--text); font-weight: 500; }
+    .pill-total { font-size: 13px; color: var(--muted); margin-left: 8px; }
+
+    .pill-score {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .pill-score.low  { color: #4ADE80; }
+    .pill-score.mid  { color: #F59E0B; }
+    .pill-score.high { color: #EF4444; }
+
+    /* ── Notification callout ────────────────────────────────────── */
+    .notif-card {
+      background: rgba(30,30,30,0.80);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 20px;
+      padding: 16px 20px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .notif-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .notif-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .notif-app { font-size: 12px; font-weight: 600; color: rgba(253,252,248,0.55); }
+    .notif-time { font-size: 12px; color: rgba(253,252,248,0.40); margin-left: auto; }
+    .notif-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .notif-body { font-size: 13px; color: rgba(253,252,248,0.62); line-height: 1.5; }
+
+    /* ── CTA section ─────────────────────────────────────────────── */
+    .cta-section {
+      text-align: center;
+      padding: 100px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 600;
+      letter-spacing: -1px;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .cta-section p {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /* ── Footer ──────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 40px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: var(--subtle);
+      margin-top: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--subtle);
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    /* ── Responsive ──────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero { padding: 72px 24px 56px; }
+      .btn-store { width: 100%; max-width: 280px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="wordmark">Receiptly</a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#regret-score">Regret Score</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="download.html" class="nav-cta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2v13M5 10l7 7 7-7" stroke="#0C1812" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download
+        </a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-eyebrow">Free for 30 days · No credit card</div>
+    <h1>Scan receipts.<br><em>Regret wisely.</em></h1>
+    <p class="hero-sub">
+      Point your camera at any receipt. Receiptly reads it, rates it, and delivers
+      a Regret Score — the dry one-line verdict your bank statement never gave you.
+    </p>
+    <div class="cta-group">
+      <a href="download.html" class="btn-store">
+        <svg width="22" height="26" viewBox="0 0 22 26" fill="#0C1812" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18.07 13.77c-.03-3.42 2.8-5.08 2.93-5.16-1.6-2.34-4.08-2.66-4.96-2.69-2.1-.21-4.12 1.24-5.19 1.24-1.07 0-2.7-1.21-4.46-1.18-2.28.03-4.4 1.33-5.57 3.36C-1.3 13.48.32 19.43 2.41 22.68c1.04 1.5 2.27 3.17 3.89 3.11 1.57-.06 2.16-.99 4.06-.99 1.9 0 2.45.99 4.1.96 1.69-.03 2.75-1.5 3.78-3.01 1.2-1.73 1.69-3.4 1.71-3.49-.04-.01-3.25-1.24-3.28-4.99zM14.8 3.89c.86-1.04 1.44-2.49 1.28-3.93-1.24.05-2.74.83-3.62 1.87-.79.91-1.49 2.37-1.3 3.77 1.38.11 2.79-.7 3.64-1.71z"/>
+        </svg>
+        <div class="btn-store-sub">
+          <span>Download on the</span>
+          <span>App Store</span>
+        </div>
+      </a>
+    </div>
+    <div class="trust-badges">
+      <span class="badge">Free for 30 days</span>
+      <span class="badge">30 scans/month after that</span>
+      <span class="badge">EUR · GBP · CHF</span>
+      <span class="badge">Your data stays yours</span>
+    </div>
+  </section>
+
+  <!-- ── Receipt mockup ───────────────────────────────────────── -->
+  <div class="mockup-wrap">
+    <div class="receipt-card">
+      <div class="receipt-header">
+        <div>
+          <div class="receipt-merchant">Colruyt Overijse</div>
+          <div class="receipt-meta">Tuesday, 13 May 2025 · Groceries</div>
+        </div>
+        <div class="receipt-total">€ 34,80</div>
+      </div>
+      <div class="receipt-items">
+        <div class="item-row">
+          <span class="item-name">Pasta Barilla 500g ×3</span>
+          <span class="item-price">€ 4,17</span>
+        </div>
+        <div class="item-row">
+          <span class="item-name">Tomaten Rik. 400g ×2</span>
+          <span class="item-price">€ 2,38</span>
+        </div>
+        <div class="item-row">
+          <span class="item-name">Beaujolais Villages</span>
+          <span class="item-price">€ 11,99</span>
+        </div>
+        <div class="item-row">
+          <span class="item-name">Kaas gesn. 200g</span>
+          <span class="item-price">€ 3,49</span>
+        </div>
+        <div class="item-row">
+          <span class="item-name">+ 6 more items</span>
+          <span class="item-price">€ 12,77</span>
+        </div>
+      </div>
+      <div class="regret-chip">
+        <div>
+          <div class="regret-label">Regret Score</div>
+          <div style="font-size:13px;color:rgba(253,252,248,0.5);margin-top:3px;">Questionable</div>
+        </div>
+        <div>
+          <span class="regret-score">6</span><span class="regret-den">/10</span>
+        </div>
+      </div>
+      <div class="regret-comment">
+        "A Beaujolais on a Tuesday. Optimistic at best, thematic at worst."
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Features ─────────────────────────────────────────────── -->
+  <section class="section section-alt" id="features">
+    <div class="wrap">
+      <div class="section-label">What it does</div>
+      <h2 class="section-title">Everything you need.<br>Nothing you don't.</h2>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <span class="feature-icon">📸</span>
+          <div class="feature-title">AI receipt scanning</div>
+          <p class="feature-body">
+            Point and shoot. Claude reads the merchant name, total, date, currency,
+            and every line item — then asks you to confirm before anything saves.
+            Because AI isn't infallible, and neither is your memory of what you bought.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🎯</span>
+          <div class="feature-title">Regret Score</div>
+          <p class="feature-body">
+            Every purchase gets a 1-to-10 rating and a one-line verdict from a
+            financial oracle with no sympathy. A coffee is probably a 2.
+            Your fourth visit to the same brasserie this month will explain itself.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">📊</span>
+          <div class="feature-title">Budget tracking</div>
+          <p class="feature-body">
+            Monthly budget ring that turns amber when you're getting close and red
+            when you should probably stop. Category budgets for Groceries, Dining,
+            Transport, and more. Cross-month trends so you can see the pattern.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🇧🇪</span>
+          <div class="feature-title">Made for Europe</div>
+          <p class="feature-body">
+            Colruyt, Delhaize, Lidl, Carrefour, NMBS train tickets, brasserie
+            receipts, pharmacy runs. Amounts in EUR, GBP, or CHF — whatever
+            currency your receipt is printed in.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Regret Score feature ──────────────────────────────────── -->
+  <section class="section" id="regret-score">
+    <div class="wrap">
+      <div class="regret-section">
+        <div>
+          <div class="section-label">The main event</div>
+          <h2 class="section-title">The Regret Score</h2>
+          <p class="section-body">
+            This is the feature people screenshot and send to their partners.
+            Scan your receipt, the AI reads it, calculates a score, and delivers
+            one line of commentary with the dry humour of a friend who studied economics.
+          </p>
+          <p class="section-body" style="margin-top:16px;">
+            People have told us the Regret Score made them scan receipts they
+            would otherwise have thrown away, just to see the verdict. We're
+            choosing to interpret this as a success.
+          </p>
+          <div class="examples" style="margin-top:32px;">
+            <div class="example-pill">
+              <div>
+                <span class="pill-merchant">Lidl Anderlecht</span>
+                <span class="pill-total">€ 23,40</span>
+              </div>
+              <span class="pill-score low">2 / 10</span>
+            </div>
+            <div class="example-pill">
+              <div>
+                <span class="pill-merchant">Café Belga</span>
+                <span class="pill-total">€ 41,00</span>
+              </div>
+              <span class="pill-score mid">6 / 10</span>
+            </div>
+            <div class="example-pill">
+              <div>
+                <span class="pill-merchant">Café Belga (again)</span>
+                <span class="pill-total">€ 38,50</span>
+              </div>
+              <span class="pill-score high">9 / 10</span>
+            </div>
+          </div>
+        </div>
+        <div class="score-display">
+          <div class="score-ring">
+            <div class="score-num">7</div>
+            <div class="score-denom">/10</div>
+          </div>
+          <div class="score-verdict">Regrettable</div>
+          <div class="score-comment">
+            "Third brasserie this month. The Leffe is good but so is your rent."
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Notifications section ─────────────────────────────────── -->
+  <section class="section section-alt">
+    <div class="wrap" style="text-align:center;">
+      <div class="section-label">Smart notifications</div>
+      <h2 class="section-title" style="margin:0 auto 16px;">Your phone notices<br>what you don't.</h2>
+      <p class="section-body" style="margin:0 auto 48px;text-align:center;">
+        On the 1st of every month, a recap. On Sundays, a weekly digest.
+        When a category is trending up three months in a row, a quiet heads-up.
+        Not to make you feel bad. Just so you know.
+      </p>
+      <div class="notif-card">
+        <div class="notif-top">
+          <div class="notif-icon">🧾</div>
+          <span class="notif-app">Receiptly</span>
+          <span class="notif-time">now</span>
+        </div>
+        <div class="notif-title">Your April recap 📋</div>
+        <div class="notif-body">
+          € 1&nbsp;847,50 spent · Dining was your biggest at € 412,00.
+          📈 Dining has risen 3 months running — up € 90,00 since January.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ───────────────────────────────────────────────────── -->
+  <div class="cta-section">
+    <h2>Start tracking.<br>Start regretting wisely.</h2>
+    <p>Free for your first 30 days. 30 scans per month after that.</p>
+    <div class="cta-group">
+      <a href="download.html" class="btn-store">
+        <svg width="22" height="26" viewBox="0 0 22 26" fill="#0C1812" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18.07 13.77c-.03-3.42 2.8-5.08 2.93-5.16-1.6-2.34-4.08-2.66-4.96-2.69-2.1-.21-4.12 1.24-5.19 1.24-1.07 0-2.7-1.21-4.46-1.18-2.28.03-4.4 1.33-5.57 3.36C-1.3 13.48.32 19.43 2.41 22.68c1.04 1.5 2.27 3.17 3.89 3.11 1.57-.06 2.16-.99 4.06-.99 1.9 0 2.45.99 4.1.96 1.69-.03 2.75-1.5 3.78-3.01 1.2-1.73 1.69-3.4 1.71-3.49-.04-.01-3.25-1.24-3.28-4.99zM14.8 3.89c.86-1.04 1.44-2.49 1.28-3.93-1.24.05-2.74.83-3.62 1.87-.79.91-1.49 2.37-1.3 3.77 1.38.11 2.79-.7 3.64-1.71z"/>
+        </svg>
+        <div class="btn-store-sub">
+          <span>Download on the</span>
+          <span>App Store</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── Footer ────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Receiptly</div>
+        <div class="footer-tagline">Scan receipts. Regret wisely.</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="mailto:hello@receiptly.app">Contact</a></li>
+      </ul>
+      <div class="footer-copy">
+        © 2025 Receiptly. Made in Brussels. Your data never leaves your account.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

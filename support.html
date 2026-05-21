@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support — Receiptly</title>
+  <meta name="description" content="Receiptly support. How to scan receipts, understand the Regret Score, manage your account, and contact us.">
+  <meta name="theme-color" content="#0C1812">
+  <style>
+    :root {
+      --bg:          #0C1812;
+      --bg2:         #101F15;
+      --card:        #142018;
+      --accent:      #4ADE80;
+      --accent-dim:  rgba(74,222,128,0.10);
+      --accent-mid:  rgba(74,222,128,0.25);
+      --text:        #FDFCF8;
+      --muted:       rgba(253,252,248,0.65);
+      --subtle:      rgba(253,252,248,0.35);
+      --border:      rgba(74,222,128,0.14);
+      --border-soft: rgba(253,252,248,0.07);
+      --terra:       #C8874B;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Nav ─────────────────────────────────────────────────────── */
+    nav {
+      background: rgba(12,24,18,0.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 16px 24px;
+    }
+    .nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wordmark {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-back {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--text); }
+
+    /* ── Wrap ────────────────────────────────────────────────────── */
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 100px;
+    }
+
+    .page-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 56px;
+      max-width: 560px;
+    }
+
+    /* ── Section headings ────────────────────────────────────────── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    /* ── FAQ ─────────────────────────────────────────────────────── */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 64px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      padding: 20px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: inherit;
+      line-height: 1.4;
+    }
+    .faq-question:hover { color: var(--accent); }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--accent);
+      transition: transform 0.2s;
+    }
+
+    .faq-answer {
+      padding: 0 22px 20px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+      display: none;
+    }
+
+    .faq-answer.open { display: block; }
+
+    .faq-answer a { color: var(--accent); text-decoration: none; }
+    .faq-answer a:hover { text-decoration: underline; }
+
+    .faq-answer ol, .faq-answer ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+    .faq-answer li { margin-bottom: 6px; }
+    .faq-answer li::marker { color: var(--accent); }
+
+    /* ── Contact card ────────────────────────────────────────────── */
+    .contact-section {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 56px;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .contact-emoji {
+      font-size: 40px;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .contact-title {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .contact-body {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.65;
+    }
+
+    .contact-email {
+      display: inline-block;
+      background: var(--accent);
+      color: #0C1812;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 28px;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .contact-email:hover { opacity: 0.88; }
+
+    .contact-note {
+      font-size: 13px;
+      color: var(--subtle);
+      margin-top: 16px;
+    }
+
+    /* ── Info links ──────────────────────────────────────────────── */
+    .info-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .info-link-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 20px;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .info-link-card:hover {
+      border-color: var(--border);
+      transform: translateY(-1px);
+    }
+
+    .info-link-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .info-link-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .info-link-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── Footer ──────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 32px 24px;
+    }
+    .footer-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-copy { font-size: 12px; color: var(--subtle); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="wordmark">Receiptly</a>
+      <a href="index.html" class="nav-back">← Back to home</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+
+    <div class="page-eyebrow">Help & Support</div>
+    <h1>How can we help?</h1>
+    <p class="lead">
+      Answers to the most common questions below. If you can't find what you're
+      looking for, email us — we're a small team and we actually read the messages.
+    </p>
+
+    <!-- ── FAQ ───────────────────────────────────────────────────── -->
+    <div class="section-label">Frequently asked questions</div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggle(this)" aria-expanded="false">
+          How do I scan a receipt?
+          <span class="faq-chevron">+</span>
+        </button>
+        <div class="faq-answer">
+          <ol>
+            <li>Open Receiptly and tap the <strong>Scan</strong> tab.</li>
+            <li>Tap <strong>Take a photo</strong> or <strong>Choose from gallery</strong>.</li>
+            <li>Point your camera at the receipt — it works best in good light
+                with the full receipt in frame.</li>
+            <li>The AI reads the receipt and shows you a <strong>confirm screen</strong>
+                with the extracted merchant, total, date, and category. Review it —
+                you can edit any field before saving.</li>
+            <li>Tap <strong>Confirm &amp; Save</strong>. Your receipt is saved and
+                you get a Regret Score.</li>
+          </ol>
+          <p style="margin-top:12px;">
+            If the scan fails, try a clearer photo or use
+            <strong>Enter manually</strong> to add the expense by hand.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggle(this)" aria-expanded="false">
+          What is the Regret Score?
+          <span class="faq-chevron">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            The Regret Score is a 1-to-10 rating of how financially questionable
+            your purchase was, delivered with dry humour by an AI that has no
+            sympathy but also no grudges.
+          </p>
+          <ul>
+            <li><strong>1–2:</strong> Totally fine. Well done.</li>
+            <li><strong>3–5:</strong> Reasonable, probably.</li>
+            <li><strong>6–7:</strong> Questionable. You know why.</li>
+            <li><strong>8–9:</strong> Regrettable. The AI will tell you so.</li>
+            <li><strong>10:</strong> Pure financial chaos.</li>
+          </ul>
+          <p style="margin-top:12px;">
+            The score is based on the merchant, total, category, how many times
+            you've visited that merchant this month, and how much of your monthly
+            budget you've already used. It's a joke with data behind it.
+          </p>
+          <p style="margin-top:12px;">
+            Tap the <strong>↗ Share your score</strong> button to send it to
+            whoever needs to see it.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggle(this)" aria-expanded="false">
+          How do I delete my account and data?
+          <span class="faq-chevron">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            To delete your account and all associated data (receipts, images, profile):
+          </p>
+          <ol>
+            <li>Email <a href="mailto:privacy@receiptly.app">privacy@receiptly.app</a>
+                with the subject line "Account deletion request".</li>
+            <li>Include the email address you used to sign up.</li>
+            <li>We will delete your account and confirm by email within 7 days.</li>
+          </ol>
+          <p style="margin-top:12px;">
+            Under GDPR, you have the right to erasure (Article 17). We take this
+            seriously. Deletion is permanent and cannot be undone.
+          </p>
+          <p style="margin-top:12px;">
+            You can also delete individual receipts in the app at any time by
+            opening the receipt and tapping <strong>Delete</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggle(this)" aria-expanded="false">
+          How does the free tier work?
+          <span class="faq-chevron">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            When you create an account, you get <strong>unlimited scans for
+            your first 30 days</strong>. No credit card, no commitment.
+          </p>
+          <p style="margin-top:12px;">
+            After your 30-day grace period, you can scan up to
+            <strong>30 receipts per month</strong> for free. This resets on
+            the 1st of every calendar month.
+          </p>
+          <p style="margin-top:12px;">
+            For most people, 30 scans covers everything worth tracking.
+            If you need more, a Premium tier with unlimited scans is coming soon.
+            Manual entry (entering a receipt by hand) does not count toward the
+            scan limit.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggle(this)" aria-expanded="false">
+          What happens to my receipt images?
+          <span class="faq-chevron">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            When you scan a receipt, the image is sent to
+            <strong>Anthropic's Claude AI</strong> to extract the merchant name,
+            total, date, and line items. The image is not retained by Anthropic
+            after processing.
+          </p>
+          <p style="margin-top:12px;">
+            The extracted data and the original image are then stored in your
+            private account on our servers (hosted in the EU). Only you can
+            access your receipts — they are protected by Row Level Security,
+            which means our database enforces that each user can only see their
+            own data.
+          </p>
+          <p style="margin-top:12px;">
+            We never use your receipt images for advertising, we never sell them,
+            and we never share them with third parties except as described above
+            (Anthropic for processing, Supabase for storage). See our
+            <a href="privacy.html">Privacy Policy</a> for full details.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Contact ────────────────────────────────────────────────── -->
+    <div class="contact-section">
+      <div class="section-label">Still need help?</div>
+      <div class="contact-card">
+        <span class="contact-emoji">✉️</span>
+        <div class="contact-title">Email us</div>
+        <div class="contact-body">
+          We're a small team and we respond to every message personally.
+          Usually within 24–48 hours on weekdays.
+        </div>
+        <a href="mailto:support@receiptly.app" class="contact-email">
+          support@receiptly.app
+        </a>
+        <div class="contact-note">Response time: 24–48 hours on weekdays</div>
+      </div>
+
+      <div class="info-links">
+        <a href="privacy.html" class="info-link-card">
+          <span class="info-link-label">Legal</span>
+          <span class="info-link-title">Privacy Policy</span>
+          <span class="info-link-desc">How we collect and protect your data under GDPR.</span>
+        </a>
+        <a href="download.html" class="info-link-card">
+          <span class="info-link-label">App</span>
+          <span class="info-link-title">Download Receiptly</span>
+          <span class="info-link-desc">Get the app on the App Store.</span>
+        </a>
+        <a href="mailto:privacy@receiptly.app" class="info-link-card">
+          <span class="info-link-label">GDPR</span>
+          <span class="info-link-title">Data requests</span>
+          <span class="info-link-desc">Access, delete, or export your personal data.</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2025 Receiptly</span>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="download.html">Download</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    function toggle(btn) {
+      var answer = btn.nextElementSibling;
+      var chevron = btn.querySelector('.faq-chevron');
+      var isOpen = answer.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-answer').forEach(function(a) { a.classList.remove('open'); });
+      document.querySelectorAll('.faq-chevron').forEach(function(c) { c.textContent = '+'; c.style.transform = 'rotate(0deg)'; });
+      document.querySelectorAll('.faq-question').forEach(function(q) { q.setAttribute('aria-expanded', 'false'); });
+
+      // Toggle this one
+      if (!isOpen) {
+        answer.classList.add('open');
+        chevron.textContent = '−';
+        chevron.style.transform = 'rotate(0deg)';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+  </script>
+
+</body>
+</html>

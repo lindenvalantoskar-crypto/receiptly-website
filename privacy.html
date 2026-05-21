@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Receiptly</title>
+  <meta name="description" content="Receiptly privacy policy. How we collect, use, and protect your data under GDPR.">
+  <meta name="theme-color" content="#0C1812">
+  <style>
+    :root {
+      --bg:          #0C1812;
+      --bg2:         #101F15;
+      --card:        #142018;
+      --accent:      #4ADE80;
+      --accent-dim:  rgba(74,222,128,0.10);
+      --accent-mid:  rgba(74,222,128,0.25);
+      --text:        #FDFCF8;
+      --muted:       rgba(253,252,248,0.65);
+      --subtle:      rgba(253,252,248,0.35);
+      --border:      rgba(74,222,128,0.14);
+      --border-soft: rgba(253,252,248,0.07);
+      --terra:       #C8874B;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Nav ─────────────────────────────────────────────────────── */
+    nav {
+      background: rgba(12,24,18,0.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 16px 24px;
+    }
+    .nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wordmark {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-back {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--text); }
+
+    /* ── Content ─────────────────────────────────────────────────── */
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 100px;
+    }
+
+    .page-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .last-updated {
+      font-size: 13px;
+      color: var(--subtle);
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .intro {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 48px;
+      padding: 22px 26px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-mid);
+      border-radius: 16px;
+    }
+
+    h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 48px;
+      margin-bottom: 16px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    h2:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-bottom: 16px;
+    }
+
+    li {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 8px;
+    }
+
+    li::marker { color: var(--accent); }
+
+    strong { color: var(--text); font-weight: 600; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .highlight-box {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 20px 0;
+    }
+
+    .highlight-box p { margin-bottom: 0; }
+
+    .ai-notice {
+      background: rgba(200,135,75,0.10);
+      border: 1px solid rgba(200,135,75,0.28);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 20px 0;
+    }
+    .ai-notice p { color: rgba(253,252,248,0.75); margin-bottom: 0; }
+    .ai-notice strong { color: var(--terra); }
+
+    .rights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .right-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .right-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .right-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 48px;
+      text-align: center;
+    }
+
+    .contact-box p { margin-bottom: 8px; }
+    .contact-box a {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* ── Footer ─────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 32px 24px;
+    }
+    .footer-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-copy { font-size: 12px; color: var(--subtle); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="wordmark">Receiptly</a>
+      <a href="/" class="nav-back">← Back to home</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+
+    <div class="page-eyebrow">Legal</div>
+    <h1>Privacy Policy</h1>
+    <div class="last-updated">Last updated: 20 May 2025</div>
+
+    <div class="intro">
+      We wrote this in plain language because privacy policies should be readable.
+      Receiptly is a receipt-tracking app. You give us receipts; we give you insights
+      and a score. Your financial data is not our product — it is yours.
+    </div>
+
+    <!-- 1. Who we are -->
+    <h2>1. Who we are</h2>
+    <p>
+      Receiptly is operated as a personal project. The data controller responsible
+      for your personal data is:
+    </p>
+    <div class="highlight-box">
+      <p><strong>Receiptly</strong><br>
+      Contact: <a href="mailto:privacy@receiptly.app">privacy@receiptly.app</a></p>
+    </div>
+    <p>
+      If you have any questions about how we handle your data, email us at
+      <a href="mailto:privacy@receiptly.app">privacy@receiptly.app</a>.
+      We will respond within 30 days.
+    </p>
+
+    <!-- 2. What data we collect -->
+    <h2>2. What data we collect</h2>
+
+    <h3>Account data</h3>
+    <p>
+      When you create an account, we collect your <strong>email address</strong>.
+      This is used to identify your account and send you service-related communications.
+      We do not collect your name, phone number, or any government-issued ID.
+    </p>
+
+    <h3>Receipt images</h3>
+    <p>
+      When you scan a receipt, the image is uploaded to our servers and processed
+      by AI (see Section 4 — AI Processing). The image is then stored in your
+      private account and is only accessible to you. Images are not used for any
+      purpose other than extracting the spending data you requested.
+    </p>
+
+    <h3>Spending data</h3>
+    <p>
+      For each receipt you scan or enter manually, we store:
+    </p>
+    <ul>
+      <li>Merchant name</li>
+      <li>Total amount and currency</li>
+      <li>Date of purchase</li>
+      <li>Category (Groceries, Dining, Transport, etc.)</li>
+      <li>Individual line items, where readable by the AI</li>
+    </ul>
+
+    <h3>Profile and preferences</h3>
+    <p>
+      We store your monthly budget amount, preferred currency, and notification
+      preferences. These are used solely to power the app's budgeting and
+      notification features.
+    </p>
+
+    <h3>Device information</h3>
+    <p>
+      For push notifications, your device generates a notification token that
+      is stored locally on your device. We do not transmit or store device
+      identifiers on our servers. Notification scheduling happens on-device.
+    </p>
+
+    <h3>Error and crash data</h3>
+    <p>
+      We use Sentry (a third-party crash reporting service) to capture technical
+      errors in the app. Crash reports may include app state information but are
+      configured to exclude screen recordings and financial data. No receipt images
+      or spending amounts are included in crash reports.
+    </p>
+
+    <!-- 3. Why we collect it and legal basis -->
+    <h2>3. Why we collect it (legal basis under GDPR)</h2>
+    <p>We collect and process your data on the following legal grounds:</p>
+    <ul>
+      <li>
+        <strong>Performance of a contract (Article 6(1)(b)):</strong> Account data,
+        receipt images, and spending data are necessary to provide the service you
+        signed up for. Without this data, the app cannot function.
+      </li>
+      <li>
+        <strong>Legitimate interests (Article 6(1)(f)):</strong> Error and crash data
+        is processed to maintain and improve the technical quality of the app. Our
+        interest in maintaining a working service is balanced against the minimal
+        privacy impact of anonymised crash reports.
+      </li>
+    </ul>
+
+    <!-- 4. AI processing -->
+    <h2>4. AI processing of receipt images</h2>
+    <div class="ai-notice">
+      <p>
+        <strong>Important:</strong> When you scan a receipt, the image is sent to
+        <strong>Anthropic</strong> (the company that makes Claude AI) for processing.
+        Anthropic reads the image to extract merchant names, totals, dates, and
+        line items, then returns that structured data to us. The image is not
+        retained by Anthropic after processing.
+      </p>
+    </div>
+    <p>
+      Anthropic acts as a <strong>data processor</strong> on our behalf, meaning
+      they process the data only as we instruct and for no other purpose.
+      Anthropic's privacy practices are governed by their
+      <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
+    </p>
+    <p>
+      The Regret Score commentary is also generated by Claude AI, using the
+      receipt's merchant name, total, category, and contextual information
+      such as your budget usage percentage. No personally identifiable information
+      beyond these fields is sent to Anthropic.
+    </p>
+    <p>
+      The Anthropic API key that authorises these requests is stored exclusively
+      on our servers. It is never included in the app itself and is never
+      accessible to users or third parties.
+    </p>
+
+    <!-- 5. Where data is stored -->
+    <h2>5. Where your data is stored</h2>
+    <p>
+      Your account data, spending data, and receipt images are stored using
+      <strong>Supabase</strong>, an open-source database platform. We use Supabase
+      with an <strong>EU region</strong> (specifically, the AWS eu-west-1 / eu-central-1
+      region, located in Europe). Your data does not leave the European Economic Area
+      for storage purposes.
+    </p>
+    <div class="highlight-box">
+      <p>
+        Supabase acts as a data processor. Their privacy and security practices are
+        described in their <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
+        Supabase is compliant with GDPR and maintains SOC 2 Type II certification.
+      </p>
+    </div>
+    <p>
+      Receipt image files are stored in Supabase Storage, which is hosted in the
+      same EU region. Access to your images is controlled by Row Level Security (RLS)
+      policies — only you can access your own receipts.
+    </p>
+
+    <!-- 6. How long we keep data -->
+    <h2>6. How long we keep your data</h2>
+    <ul>
+      <li>
+        <strong>Account data:</strong> Kept for as long as your account is active.
+        When you delete your account, your email address is removed within 30 days.
+      </li>
+      <li>
+        <strong>Receipt images and spending data:</strong> Kept until you delete
+        them in the app or delete your account. You can delete individual receipts
+        at any time.
+      </li>
+      <li>
+        <strong>Crash reports:</strong> Retained by Sentry for 90 days, then
+        automatically deleted.
+      </li>
+    </ul>
+
+    <!-- 7. Data sharing -->
+    <h2>7. Who we share data with</h2>
+    <p>
+      We do not sell, rent, or trade your personal data to any third party.
+      We do not share your data for advertising, marketing, or analytics purposes.
+    </p>
+    <p>Your data is shared only with the following processors, as necessary to operate the service:</p>
+    <ul>
+      <li>
+        <strong>Anthropic</strong> — receipt images and contextual data (merchant, total,
+        category) are sent to Claude AI for processing. See Section 4.
+      </li>
+      <li>
+        <strong>Supabase</strong> — stores all your account and spending data in an EU
+        data centre. See Section 5.
+      </li>
+      <li>
+        <strong>Sentry</strong> — receives anonymised crash reports that do not contain
+        financial data or receipt images.
+      </li>
+    </ul>
+    <p>
+      We may disclose data if required by law or a court order, but we will notify
+      you when legally permitted to do so.
+    </p>
+
+    <!-- 8. Your GDPR rights -->
+    <h2>8. Your rights under GDPR</h2>
+    <p>
+      As a data subject under the GDPR, you have the following rights. To exercise
+      any of them, email <a href="mailto:privacy@receiptly.app">privacy@receiptly.app</a>.
+      We will respond within 30 days.
+    </p>
+
+    <div class="rights-grid">
+      <div class="right-card">
+        <div class="right-name">Right of access</div>
+        <p class="right-desc">Request a copy of all personal data we hold about you (Article 15).</p>
+      </div>
+      <div class="right-card">
+        <div class="right-name">Right to rectification</div>
+        <p class="right-desc">Ask us to correct inaccurate personal data (Article 16).</p>
+      </div>
+      <div class="right-card">
+        <div class="right-name">Right to erasure</div>
+        <p class="right-desc">Request deletion of your account and all associated data (Article 17).</p>
+      </div>
+      <div class="right-card">
+        <div class="right-name">Right to portability</div>
+        <p class="right-desc">Receive your spending data in a machine-readable format (Article 20).</p>
+      </div>
+      <div class="right-card">
+        <div class="right-name">Right to restrict processing</div>
+        <p class="right-desc">Ask us to pause processing while a dispute is resolved (Article 18).</p>
+      </div>
+      <div class="right-card">
+        <div class="right-name">Right to object</div>
+        <p class="right-desc">Object to processing based on legitimate interests (Article 21).</p>
+      </div>
+    </div>
+
+    <p>
+      You also have the right to lodge a complaint with a supervisory authority.
+      In Belgium, the supervisory authority is the
+      <strong>Gegevensbeschermingsautoriteit (GBA)</strong>:
+      <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener">www.gegevensbeschermingsautoriteit.be</a>.
+    </p>
+
+    <!-- 9. Cookies -->
+    <h2>9. Cookies and local storage</h2>
+    <p>
+      The Receiptly mobile app does not use cookies. It stores certain preferences
+      and deduplication keys in <strong>AsyncStorage</strong> on your device (a local,
+      device-only storage mechanism). This data does not leave your device and is
+      deleted when you uninstall the app.
+    </p>
+    <p>
+      This website (<em>receiptly.app</em>) does not use tracking cookies or third-party
+      analytics. No cookie consent banner is shown because no tracking takes place.
+    </p>
+
+    <!-- 10. Children -->
+    <h2>10. Children's privacy</h2>
+    <p>
+      Receiptly is not intended for children under 16 years of age. We do not
+      knowingly collect data from children. If you believe a child has created an
+      account, please contact us at
+      <a href="mailto:privacy@receiptly.app">privacy@receiptly.app</a> and we will
+      delete the account promptly.
+    </p>
+
+    <!-- 11. Changes -->
+    <h2>11. Changes to this policy</h2>
+    <p>
+      If we make material changes to this policy, we will notify you by email
+      (at the address on your account) at least 14 days before the changes take effect.
+      The "Last updated" date at the top of this page will always reflect the most
+      recent version.
+    </p>
+
+    <!-- Contact box -->
+    <div class="contact-box">
+      <p style="font-family:Georgia,serif;font-size:18px;font-weight:600;color:var(--text);margin-bottom:10px;">
+        Questions about your data?
+      </p>
+      <p>We will respond within 30 days.</p>
+      <a href="mailto:privacy@receiptly.app">privacy@receiptly.app</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2025 Receiptly. Your data stays yours.</span>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="download.html">Download</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
